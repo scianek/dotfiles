@@ -14,9 +14,9 @@ gui:
     selectedLineBgColor:
       - "#233459"
 git:
-  pagers:
-    - pager: delta --dark --paging=never
+  diffRenderers:
+    - command: delta --dark --paging=never
       colorArg: always
 refresher:
   refreshInterval: 1
-  fetchInterval: 60 
+  fetchInterval: 60
