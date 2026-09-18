@@ -1,6 +1,6 @@
 hl.on("hyprland.start", function()
 	hl.exec_cmd("$HOME/scripts/import_env tmux")
-	hl.exec_cmd("hyprpanel")
+	hl.exec_cmd("wayle shell")
 
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'Mojave-Dark'")
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme 'WhiteSur'")

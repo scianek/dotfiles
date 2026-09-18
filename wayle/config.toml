@@ -1,0 +1,137 @@
+[general]
+font-sans = "MonoLisaStatic Nerd Font"
+font-mono = "MonoLisaStatic Nerd Font"
+
+[styling]
+scale = 1.0
+rounding = "sm"
+theme-provider = "wayle"
+
+[styling.palette]
+bg = "#010515"
+surface = "#040d1e"
+elevated = "#0e182b"
+fg = "#bbc6e9"
+fg-muted = "#4b5ea2"
+primary = "#92b2fe"
+red = "#fc7ead"
+yellow = "#fec2a4"
+green = "#6ef0c7"
+blue = "#92b2fe"
+
+[bar]
+location = "top"
+scale = 1
+exclusive = true
+layer = "top"
+bg = "transparent"
+border-location = "none"
+rounding = "none"
+shadow = "none"
+
+button-variant = "basic"
+button-icon-position = "start"
+button-rounding = "sm"
+button-border-location = "none"
+button-bg-opacity = 100
+button-group-background = "#111A2C"
+button-group-border-color = "#233459"
+button-group-rounding = "sm"
+
+dropdown-shadow = true
+dropdown-opacity = 100
+dropdown-autohide = true
+
+[[bar.layout]]
+monitor = "*"
+left = [
+    "dashboard",
+    "hyprland-workspaces",
+    "window-title",
+    "weather",
+    "netstat",
+]
+center = []
+right = [
+    "volume",
+    "ram",
+    "cpu",
+    "network",
+    "bluetooth",
+    "battery",
+    "systray",
+    "clock",
+    "notifications",
+]
+
+[modules.dashboard]
+icon-color = "#69ddf5"
+icon-bg-color = "#010515"
+dropdown-lock-command = "loginctl lock-session"
+dropdown-logout-command = "loginctl terminate-session $XDG_SESSION_ID"
+dropdown-reboot-command = "systemctl reboot"
+dropdown-poweroff-command = "systemctl poweroff"
+
+[modules.hyprland-workspaces]
+display-mode = "label"
+active-indicator = "underline"
+workspace-ignore = ["-99"]
+
+[modules.window-title]
+label-max-length = 25
+
+[modules.ram]
+format = "{{ available_gib }} GiB"
+left-click = "kitty -e btop"
+
+[modules.cpu]
+left-click = "kitty -e btop"
+
+[[modules.cpu.thresholds]]
+above = 70
+icon-color = "status-warning"
+label-color = "status-warning"
+
+[[modules.cpu.thresholds]]
+above = 90
+icon-color = "status-error"
+label-color = "status-error"
+
+[modules.network]
+icon-color = "#cb94ff"
+icon-bg-color = "#111A2C"
+label-color = "#cb94ff"
+button-bg-color = "#111A2C"
+
+[modules.bluetooth]
+icon-color = "#69ddf5"
+icon-bg-color = "#111A2C"
+label-color = "#69ddf5"
+button-bg-color = "#111A2C"
+
+[[modules.battery.thresholds]]
+below = 30
+icon-color = "status-warning"
+label-color = "status-warning"
+
+[[modules.battery.thresholds]]
+below = 15
+icon-color = "status-error"
+label-color = "status-error"
+
+[modules.clock]
+border-show = false
+format = "%a %b %d %I:%M %p"
+icon-color = "#cb94ff"
+icon-bg-color = "#111A2C"
+label-color = "#cb94ff"
+button-bg-color = "#111A2C"
+left-click = "dropdown:calendar"
+right-click = "dropdown:weather"
+
+[osd]
+enabled = true
+position = "bottom"
+duration = 2500
+border = true
+show-caps-lock = false
