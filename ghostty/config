@@ -1,0 +1,38 @@
+font-family = "MonoLisa Static Nerd Font"
+font-family-bold = "MonoLisa Static Nerd Font"
+font-family-italic = "MonoLisa Static Nerd Font"
+font-family-bold-italic = "MonoLisa Static Nerd Font"
+font-size = 13
+adjust-cell-height = 14
+
+window-padding-x = 4
+window-padding-y = 0
+window-padding-balance = true
+confirm-close-surface = false
+
+cursor-color = #a0adde
+cursor-text = #1e1e2e
+
+mouse-hide-while-typing = true
+
+foreground = #cdd6f4
+background = #010515
+selection-foreground = #1e1e2e
+selection-background = #f5e0dc
+
+palette = 0=#2b314f
+palette = 8=#2b314f
+palette = 1=#ea618f
+palette = 9=#ea618f
+palette = 2=#67e4bf
+palette = 10=#67e4bf
+palette = 3=#db9882
+palette = 11=#db9882
+palette = 4=#70a1eb
+palette = 12=#70a1eb
+palette = 5=#b882ed
+palette = 13=#b882ed
+palette = 6=#64aece
+palette = 14=#64aece
+palette = 7=#dee1e6
+palette = 15=#233459

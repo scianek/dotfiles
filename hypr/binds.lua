@@ -2,14 +2,14 @@ local scripts = require("scripts")
 
 local mainMod = "SUPER"
 
-local function run_kitty_tmux(program)
-	return hl.dsp.exec_cmd("kitty -e tmux new-session " .. program)
+local function run_ghostty_tmux(program)
+	return hl.dsp.exec_cmd("ghostty -e tmux new-session " .. program)
 end
 
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + Q", run_kitty_tmux("zsh"))
-hl.bind(mainMod .. " + N", run_kitty_tmux("zsh -i -c nvim"))
-hl.bind(mainMod .. " + F", run_kitty_tmux("zsh -i -c yazi"))
+hl.bind(mainMod .. " + Q", run_ghostty_tmux("zsh"))
+hl.bind(mainMod .. " + N", run_ghostty_tmux("zsh -i -c nvim"))
+hl.bind(mainMod .. " + F", run_ghostty_tmux("zsh -i -c yazi"))
 hl.bind(mainMod .. " + grave", hl.dsp.workspace.toggle_special(""))
 hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
