@@ -25,17 +25,26 @@ hl.config({
 	},
 	decoration = {
 		rounding = 12,
+		rounding_power = 4.0,
 		dim_special = 0.3,
+
+		shadow = {
+			enabled = true,
+			range = 25,
+			render_power = 4,
+			color = "rgba(00000035)",
+		},
+
 		blur = {
 			enabled = true,
-			size = 30,
-			passes = 2,
-			brightness = 0.65,
-			contrast = 1,
-			vibrancy = 1,
-			vibrancy_darkness = 1,
+			size = 12,
+			passes = 4,
+			brightness = 1.1,
+			contrast = 1.3,
+			vibrancy = 0.3,
+			vibrancy_darkness = 0.1,
 			ignore_opacity = true,
-			noise = 0.05,
+			noise = 0.02,
 		},
 	},
 	animations = {
