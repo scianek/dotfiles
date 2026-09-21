@@ -2,21 +2,25 @@
 sort_by = "natural"
 
 [preview]
+max_width = 1280
+max_height = 720
 image_quality = 50
 image_filter = "nearest"
+cache_dir = "~/.cache/yazi/previews/"
 
 [tasks]
-suppress_preload = true
-micro_workers = 2
-macro_workers = 2
+file_workers = 8
+plugin_workers = 16
+fetch_workers = 12
+preload_workers = 16
+process_workers = 4
+suppress_preload = false
 
 [opener]
 mpv = [
-    { run = 'mpv --fs --keep-open=yes --sub-auto=all "$@"', orphan = true, for = "unix" },
+    { run = 'mpv --fs --keep-open=yes --sub-auto=all %s', orphan = true, for = "unix" },
 ]
-imv = [
-    { run = 'imv -f -n "$1" "$(dirname "$1")"', orphan = true, for = "unix" },
-]
+imv = [{ run = 'imv -f -n %s1 %d1', orphan = true, for = "unix" }]
 
 
 [open]
@@ -25,6 +29,8 @@ prepend_rules = [
     { mime = "image/*", use = "imv" },
 ]
 
-[[plugin.prepend_previewers]]
-mime = "{audio,video,image}/*"
-run = "mediainfo"
+[plugin]
+prepend_fetchers = [
+    { url = "local://*", run = "mime-ext.local", prio = "high", group = "mime" },
+]
+prepend_previewers = [{ mime = "{audio,video,image}/*", run = "mediainfo" }]

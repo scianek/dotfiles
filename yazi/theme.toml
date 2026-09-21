@@ -21,3 +21,8 @@ mask = { bg = "#010515" }
 separator_style = { fg = "#4b5ea2" }
 desc = { fg = "#bbc6e9" }
 cand = { fg = "#cb94ff" }
+
+[status]
+progress_label = { bold = true }
+progress_normal = { fg = "#67e4bf", bg = "#233459" }
+progress_error = { fg = "#ea618f", bg = "#233459" }
