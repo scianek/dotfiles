@@ -1,0 +1,21 @@
+{
+    "sound": false,
+    "notification": false,
+    "showProjectName": true,
+    "messages": {
+        "permission": "Action required",
+        "complete": "Done!",
+        "error": "Something went wrong",
+        "question": "Input needed"
+    },
+    "command": {
+        "enabled": true,
+        "path": "/usr/bin/python3",
+        "args": [
+            "-c",
+            "import json,os,socket,sys\ntry:\n s=socket.socket(socket.AF_UNIX); s.settimeout(1); s.connect(os.environ['OPENCODE_NOTIFY_SOCK']); s.sendall((json.dumps({'event':sys.argv[1],'message':sys.argv[2],'target':json.loads(os.environ.get('OPENCODE_NOTIFY_TARGET') or '{}')})+'\\n').encode()); s.close()\nexcept Exception:\n pass",
+            "{event}",
+            "{message}"
+        ]
+    }
+}

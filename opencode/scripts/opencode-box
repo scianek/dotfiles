@@ -1,0 +1,105 @@
+#!/bin/bash
+
+if [ -n "$TMUX" ]; then
+    tmux rename-window "opencode-box"
+fi
+
+# 1. Auto-initialize the volume with your UID if missing
+if ! docker volume inspect opencode-home >/dev/null 2>&1; then
+    docker volume create opencode-home >/dev/null
+    docker run --rm -v opencode-home:/target -u 0:0 opencode-box chown -R "$(id -u):$(id -g)" /target
+fi
+
+WORKSPACE_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+
+# 2. Cloak .env files (recursively) with /dev/null
+ENV_MASKS=()
+while IFS= read -r -d '' file; do
+    ENV_MASKS+=(-v /dev/null:"$file":ro)
+done < <(
+    find "$WORKSPACE_ROOT" \
+        -type d \( -name .git -o -name node_modules \) -prune -o \
+        -type f \( -name '.env*' -o -name '*.env' \) -print0
+)
+
+# 3. Mount optional host configs safely
+EXTRA_MOUNTS=()
+[ -f "$HOME/.gitconfig" ] && EXTRA_MOUNTS+=(-v "$HOME/.gitconfig":"/home/$USER/.gitconfig":ro)
+[ -f "$HOME/.AGENTS.md" ] && EXTRA_MOUNTS+=(-v "$HOME/.AGENTS.md":"/home/$USER/.AGENTS.md":ro)
+[ -d "$HOME/.agents" ] && EXTRA_MOUNTS+=(-v "$HOME/.agents":"/home/$USER/.agents":ro)
+[ -e /etc/localtime ] && EXTRA_MOUNTS+=(-v /etc/localtime:/etc/localtime:ro)
+# Auto-mount host OpenCode config, plugin configs, themes, and local plugins read-only
+if [ -d "$HOME/.config/opencode" ]; then
+    for item in "$HOME/.config/opencode"/*; do
+        [ -e "$item" ] || continue
+        name=$(basename "$item")
+        case "$name" in
+            service.json|cli.json|node_modules|package.json|package-lock.json|*-state.json|*-muted|scripts)
+                continue
+                ;;
+        esac
+        EXTRA_MOUNTS+=(-v "$item":"/home/$USER/.config/opencode/$name":ro)
+    done
+fi
+
+# 4. One-way notification relay
+NOTIFY_FLAGS=()
+NOTIFY_SOCK="${XDG_RUNTIME_DIR:-/tmp}/opencode-notify.sock"
+if [ -S "$NOTIFY_SOCK" ]; then
+    NOTIFY_TARGET=$(python3 -c '
+import json, os, subprocess
+def run(cmd):
+    try: return subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL, timeout=1).strip()
+    except Exception: return ""
+def sway_focused(n):
+    if n.get("focused"): return str(n.get("id", ""))
+    for c in n.get("nodes", []) + n.get("floating_nodes", []):
+        r = sway_focused(c)
+        if r: return r
+    return ""
+win = ""
+try:
+    if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        out = run(["hyprctl", "activewindow", "-j"])
+        win = str((json.loads(out) or {}).get("address", "")) if out else ""
+    elif os.environ.get("SWAYSOCK"):
+        out = run(["swaymsg", "-t", "get_tree"])
+        win = sway_focused(json.loads(out) or {}) if out else ""
+    elif os.environ.get("NIRI_SOCKET"):
+        out = run(["niri", "msg", "-j", "focused-window"])
+        win = str((json.loads(out) or {}).get("id", "")) if out else ""
+    elif os.environ.get("DISPLAY"):
+        win = run(["xdotool", "getactivewindow"])
+except Exception:
+    pass
+tmux_sock = os.environ.get("TMUX", "").split(",", 1)[0]
+pane = os.environ.get("TMUX_PANE", "")
+print(json.dumps({"win": win, "tmux_sock": tmux_sock, "pane": pane}))
+')
+    NOTIFY_FLAGS+=(
+        -v "$NOTIFY_SOCK":"$NOTIFY_SOCK"
+        -e OPENCODE_NOTIFY_SOCK="$NOTIFY_SOCK"
+        -e OPENCODE_NOTIFY_TARGET="$NOTIFY_TARGET"
+    )
+fi
+
+docker run -it --rm \
+    --net=host \
+    -u "$(id -u):$(id -g)" \
+    -e TERM="$TERM" \
+    -e COLORTERM="$COLORTERM" \
+    -e HOME="/home/$USER" \
+    -e USER="$USER" \
+    -e PATH="/home/$USER/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+    -v opencode-home:"/home/$USER" \
+    -v "$WORKSPACE_ROOT":"$WORKSPACE_ROOT" \
+    "${ENV_MASKS[@]}" \
+    "${EXTRA_MOUNTS[@]}" \
+    "${NOTIFY_FLAGS[@]}" \
+    -w "$WORKSPACE_ROOT" \
+    opencode-box \
+    opencode --standalone "$@"
+
+if [ -n "$TMUX" ]; then
+    tmux set-window-option automatic-rename on >/dev/null 2>&1
+fi

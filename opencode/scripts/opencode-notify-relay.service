@@ -1,0 +1,10 @@
+[Unit]
+Description=One-way notification relay for opencode-box
+
+[Service]
+ExecStart=%h/.config/opencode/scripts/opencode-notify-relay
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

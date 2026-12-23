@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+import glob
+import json
+import os
+import re
+import signal
+import socket
+import subprocess
+import time
+
+RUNTIME_DIR = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+SOCK_PATH = os.path.join(RUNTIME_DIR, "opencode-notify.sock")
+UID = os.getuid()
+
+ALLOWED_EVENTS = {
+    "complete",
+    "subagent_complete",
+    "plan_exit",
+    "permission",
+    "error",
+    "question",
+}
+URGENT_EVENTS = {"permission", "error", "question"}
+RATE_LIMIT_S = 0.5
+last_sent = 0.0
+
+
+def clean(s: object, limit: int = 200) -> str:
+    if not isinstance(s, str):
+        return ""
+    s = re.sub(r"[\x00-\x1f\x7f]+", " ", s).strip()
+    return s[:limit]
+
+
+def run_cmd(cmd: list[str]) -> str:
+    try:
+        return subprocess.check_output(
+            cmd, text=True, stderr=subprocess.DEVNULL, timeout=1.0
+        ).strip()
+    except Exception:
+        return ""
+
+
+def sway_focused_id(node: dict) -> str:
+    if node.get("focused"):
+        return str(node.get("id", ""))
+    for child in node.get("nodes", []) + node.get("floating_nodes", []):
+        found = sway_focused_id(child)
+        if found:
+            return found
+    return ""
+
+
+def active_window_id() -> str:
+    try:
+        if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+            out = run_cmd(["hyprctl", "activewindow", "-j"])
+            return str((json.loads(out) or {}).get("address", "")) if out else ""
+        if os.environ.get("SWAYSOCK"):
+            out = run_cmd(["swaymsg", "-t", "get_tree"])
+            return sway_focused_id(json.loads(out) or {}) if out else ""
+        if os.environ.get("NIRI_SOCKET"):
+            out = run_cmd(["niri", "msg", "-j", "focused-window"])
+            return str((json.loads(out) or {}).get("id", "")) if out else ""
+        if os.environ.get("DISPLAY"):
+            return run_cmd(["xdotool", "getactivewindow"])
+    except Exception:
+        pass
+    return ""
+
+
+def is_focused(target: object) -> bool:
+    if not isinstance(target, dict):
+        return False
+    win = clean(target.get("win", ""), 64)
+    pane = clean(target.get("pane", ""), 16)
+    tmux_sock = clean(target.get("tmux_sock", ""), 128)
+    if not win and not pane:
+        return False  # fail open
+
+    if win:
+        cur = active_window_id()
+        if not cur or cur != win:
+            return False
+
+    if pane and re.fullmatch(r"%\d+", pane):
+        cmd = ["tmux"]
+        if tmux_sock and tmux_sock.startswith(f"/tmp/tmux-{UID}/"):
+            cmd += ["-S", tmux_sock]
+        cmd += [
+            "display-message",
+            "-p",
+            "-t",
+            pane,
+            "#{pane_active} #{window_active} #{session_attached}",
+        ]
+        if run_cmd(cmd) != "1 1 1":
+            return False
+
+    return True
+
+
+def find_sound(event: str) -> str | None:
+    name = "complete" if event == "plan_exit" else event
+    home = os.path.expanduser("~")
+    matches = glob.glob(
+        f"{home}/.cache/opencode/npm/@mohak34/opencode-notifier@latest/**/sounds/{name}.wav",
+        recursive=True,
+    )
+    return max(matches, key=os.path.getmtime) if matches else None
+
+
+def dispatch(event: str, message: str) -> None:
+    urgency = "critical" if event in URGENT_EVENTS else "normal"
+    title = f"opencode ({event.replace('_', ' ')})"
+    try:
+        subprocess.Popen(
+            [
+                "notify-send",
+                "-a",
+                "opencode-notifier",
+                "-u",
+                urgency,
+                "-t",
+                "5000",
+                "--",
+                title,
+                message or "Needs your attention",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except FileNotFoundError:
+        pass
+
+    wav = find_sound(event)
+    if wav:
+        try:
+            subprocess.Popen(
+                ["paplay", wav],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except FileNotFoundError:
+            pass
+
+
+def main() -> None:
+    global last_sent
+    os.umask(0o177)
+    try:
+        os.unlink(SOCK_PATH)
+    except FileNotFoundError:
+        pass
+
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    srv.bind(SOCK_PATH)
+    srv.listen(16)
+
+    def cleanup(_sig, _frame):
+        srv.close()
+        try:
+            os.unlink(SOCK_PATH)
+        except FileNotFoundError:
+            pass
+        raise SystemExit(0)
+
+    signal.signal(signal.SIGTERM, cleanup)
+    signal.signal(signal.SIGINT, cleanup)
+
+    while True:
+        conn, _ = srv.accept()
+        with conn:
+            conn.settimeout(1.0)
+            try:
+                raw = conn.recv(4096).decode("utf-8", errors="ignore")
+                data = json.loads(raw.splitlines()[0])
+                if not isinstance(data, dict):
+                    continue
+            except Exception:
+                continue
+
+            now = time.monotonic()
+            if now - last_sent < RATE_LIMIT_S:
+                continue
+
+            event = clean(data.get("event", ""), 32)
+            if event not in ALLOWED_EVENTS:
+                event = "complete"
+            message = clean(data.get("message", ""), 200)
+
+            if is_focused(data.get("target")):
+                continue
+
+            last_sent = now
+            dispatch(event, message)
+
+
+if __name__ == "__main__":
+    main()
