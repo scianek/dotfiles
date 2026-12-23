@@ -1,0 +1,59 @@
+# Base
+theme[main_bg]="#010515"
+theme[main_fg]="#bbc6e9"
+theme[title]="#bbc6e9"
+theme[hi_fg]="#69ddf5"
+theme[selected_bg]="#1b2746"
+theme[selected_fg]="#69ddf5"
+theme[inactive_fg]="#4b5ea2"
+theme[graph_text]="#92b2fe"
+theme[meter_bg]="#233459"
+theme[proc_misc]="#cb94ff"
+
+# Boxes 
+theme[cpu_box]="#cb94ff"
+theme[mem_box]="#6ef0c7"
+theme[net_box]="#69ddf5"
+theme[proc_box]="#92b2fe"
+theme[div_line]="#233459"
+
+# Temperature 
+theme[temp_start]="#6ef0c7"
+theme[temp_mid]="#fec2a4"
+theme[temp_end]="#fc7ead"
+
+# CPU 
+theme[cpu_start]="#69ddf5"
+theme[cpu_mid]="#92b2fe"
+theme[cpu_end]="#cb94ff"
+
+# Mem/Disk 
+theme[free_start]="#6ef0c7"
+theme[free_mid]="#69ddf5"
+theme[free_end]="#92b2fe"
+
+theme[cached_start]="#69ddf5"
+theme[cached_mid]="#92b2fe"
+theme[cached_end]="#cb94ff"
+
+theme[available_start]="#92b2fe"
+theme[available_mid]="#69ddf5"
+theme[available_end]="#6ef0c7"
+
+theme[used_start]="#6ef0c7"
+theme[used_mid]="#fec2a4"
+theme[used_end]="#fc7ead"
+
+# Network 
+theme[download_start]="#69ddf5"
+theme[download_mid]="#92b2fe"
+theme[download_end]="#6ef0c7"
+
+theme[upload_start]="#cb94ff"
+theme[upload_mid]="#fec2a4"
+theme[upload_end]="#fc7ead"
+
+# Processes 
+theme[process_start]="#6ef0c7"
+theme[process_mid]="#fec2a4"
+theme[process_end]="#fc7ead"

@@ -1,0 +1,99 @@
+#theme[main_bg]=""
+
+#theme[main_fg]="#dee1e6"
+
+#theme[title]="#dee1e6"
+
+#theme[hi_fg]="#e05f65"
+
+#theme[cpu_box]="#78dba9"
+
+#theme[net_box]="#c68aee"
+
+#theme[proc_box]="#e05f65"
+
+#theme[mem_box]="#f1cf8a"
+
+# Main background, set to provided bg for a dark base
+theme[main_bg]="#030c21"
+
+# Main text color, using provided fg
+theme[main_fg]="#bcc9dc"
+
+# Title color for boxes, using fg for consistency
+theme[title]="#bcc9dc"
+
+# Highlight color for keyboard shortcuts, using blue for visibility
+theme[hi_fg]="#85afff"
+
+# Background color of selected item in processes box, using a darker shade of bg for contrast
+theme[selected_bg]="#030c21"
+
+# Foreground color of selected item in processes box, using blue for highlight
+theme[selected_fg]="#85afff"
+
+# Color of inactive/disabled text, using a muted fg shade
+theme[inactive_fg]="#67738e"
+
+# Color of text appearing on top of graphs (uptime, network graph scaling), using fg for clarity
+theme[graph_text]="#bcc9dc"
+
+# Background color of the percentage meters, using a darker bg shade
+theme[meter_bg]="#030c21"
+
+# Misc colors for processes box (mini cpu graphs, details memory graph, status text), using cyan
+theme[proc_misc]="#67dcf4"
+
+# CPU, Memory, Network, Proc box outline colors
+theme[cpu_box]="#cb94fe" # Magenta
+theme[mem_box]="#5ef3c9" # Green
+theme[net_box]="#fc78ab" # Red
+theme[proc_box]="#85afff" # Blue
+
+# Box divider line and small boxes line color, using a muted fg shade
+theme[div_line]="#67738e"
+
+# Temperature graph color (Green -> Orange -> Red)
+theme[temp_start]="#5ef3c9"
+theme[temp_mid]="#fbbc9d"
+theme[temp_end]="#fc78ab"
+
+# CPU graph colors (Green -> Cyan -> Blue)
+theme[cpu_start]="#5ef3c9"
+theme[cpu_mid]="#67dcf4"
+theme[cpu_end]="#85afff"
+
+# Mem/Disk free meter (Magenta -> Blue -> Cyan)
+theme[free_start]="#cb94fe"
+theme[free_mid]="#85afff"
+theme[free_end]="#67dcf4"
+
+# Mem/Disk cached meter (Cyan -> Blue)
+theme[cached_start]="#67dcf4"
+theme[cached_mid]="#85afff"
+theme[cached_end]="#85afff"
+
+# Mem/Disk available meter (Orange -> Red)
+theme[available_start]="#fbbc9d"
+theme[available_mid]="#fc78ab"
+theme[available_end]="#fc78ab"
+
+# Mem/Disk used meter (Green -> Cyan)
+theme[used_start]="#5ef3c9"
+theme[used_mid]="#67dcf4"
+theme[used_end]="#67dcf4"
+
+# Download graph colors (Orange -> Red)
+theme[download_start]="#fbbc9d"
+theme[download_mid]="#fc78ab"
+theme[download_end]="#fc78ab"
+
+# Upload graph colors (Green -> Cyan)
+theme[upload_start]="#5ef3c9"
+theme[upload_mid]="#67dcf4"
+theme[upload_end]="#67dcf4"
+
+# Process box color gradient for threads, mem, and cpu usage (Cyan -> Blue -> Magenta)
+theme[process_start]="#67dcf4"
+theme[process_mid]="#85afff"
+theme[process_end]="#cb94fe"
