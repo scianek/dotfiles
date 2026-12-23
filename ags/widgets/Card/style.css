@@ -1,0 +1,6 @@
+.bento-card {
+    background-color: rgba(20, 22, 28, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 26px;
+    padding: 20px 22px;
+}

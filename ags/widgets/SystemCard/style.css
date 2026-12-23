@@ -1,0 +1,77 @@
+.system-card .card-caption {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.system-card .bar-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.system-card .sys-readout {
+    font-size: 13px;
+}
+
+/* GTK3 CSS lacks font-variant-numeric; tnum enables tabular numerals. */
+.system-card .sys-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.92);
+    font-feature-settings: "tnum";
+}
+
+.system-card .sys-muted {
+    font-size: 0.88em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+    font-feature-settings: "tnum";
+}
+
+.system-card .sys-badge {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-feature-settings: "tnum";
+}
+
+.system-card progressbar.sys-bar {
+    min-height: 7px;
+}
+
+.system-card progressbar.sys-bar trough {
+    min-height: 7px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+}
+
+.system-card progressbar.sys-bar progress {
+    min-height: 7px;
+    border-radius: 99px;
+    border: none;
+}
+
+.system-card progressbar.cpu-bar progress {
+    background-color: #fec2a4;
+}
+
+.system-card progressbar.ram-bar progress {
+    background-color: #92b2fe;
+}
+
+.system-card progressbar.gpu-bar progress {
+    background-color: #6ef0c7;
+}
+
+.system-card progressbar.vram-bar progress {
+    background-color: #cb94ff;
+}
+
+.system-card progressbar.disk-bar progress {
+    background-color: #69ddf5;
+}

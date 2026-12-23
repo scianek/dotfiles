@@ -1,0 +1,153 @@
+.bento-card.calendar-card {
+    padding: 22px 24px;
+}
+
+.calendar-scroll {
+    background: transparent;
+    background-color: transparent;
+}
+
+.calendar-card .big-cal-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 2px 4px;
+    border-radius: 8px;
+}
+
+.calendar-card .big-cal-title:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.calendar-card .big-cal-title:active,
+.calendar-card .big-cal-title:checked {
+    background-color: rgba(255, 255, 255, 0.12);
+    background-image: none;
+    box-shadow: none;
+    border: none;
+}
+
+.calendar-card .cal-picker {
+    background-color: #1b1d24;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-card .cal-picker-dismiss {
+    background-color: transparent;
+}
+
+.calendar-card .cal-picker-range {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.calendar-card .cal-picker-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 8px;
+}
+
+.calendar-card .cal-picker-item:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.calendar-card .big-cal-week-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 3px 9px;
+}
+
+.calendar-card .big-cal-today {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fc7ead;
+    background-color: rgba(252, 126, 173, 0.15);
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 8px;
+    padding: 3px 9px;
+}
+
+.calendar-card .calendar-nav {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.45);
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 8px;
+    padding: 0;
+}
+
+.calendar-card .calendar-nav:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.calendar-card .calendar-nav:disabled {
+    color: rgba(255, 255, 255, 0.15);
+    background-color: transparent;
+}
+
+.calendar-card .cal-header-cell {
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 8px;
+}
+
+.calendar-card .cal-cell {
+    border-radius: 14px;
+}
+
+.calendar-card .cal-today-cell {
+    background-color: #fc7ead;
+    border-radius: 14px;
+}
+
+.calendar-card .cal-today-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: #121318;
+}
+
+.calendar-card .cal-num-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.calendar-card .cal-dim-day {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.18);
+}

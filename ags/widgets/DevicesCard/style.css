@@ -1,0 +1,50 @@
+.devices-card .card-caption {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.devices-card .device-badge {
+    font-size: 9px;
+    font-weight: 800;
+    color: #6ef0c7;
+    background-color: rgba(110, 240, 199, 0.12);
+    border-radius: 6px;
+    padding: 2px 7px;
+}
+
+.devices-card .device-icon {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 18px;
+    color: #6ef0c7;
+}
+
+.devices-card .device-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.devices-card .device-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.devices-card progressbar.device-bar {
+    min-height: 7px;
+}
+
+.devices-card progressbar.device-bar trough {
+    min-height: 7px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+}
+
+.devices-card progressbar.device-bar progress {
+    min-height: 7px;
+    border-radius: 99px;
+    background-color: #6ef0c7;
+    border: none;
+}

@@ -1,0 +1,99 @@
+.bento-card.media-card {
+    padding: 18px 22px;
+}
+
+.media-card .album-fallback-icon {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 26px;
+    color: #cb94ff;
+}
+
+.media-card .media-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.media-card .media-artist {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.media-card .media-time-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.media-card scale.media-scale {
+    padding: 0;
+    margin: 0;
+}
+
+.media-card scale.media-scale trough {
+    min-height: 6px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+}
+
+.media-card scale.media-scale highlight {
+    min-height: 6px;
+    border-radius: 99px;
+    background-color: #cb94ff;
+    border: none;
+}
+
+.media-card scale.media-scale slider {
+    min-width: 12px;
+    min-height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    border: none;
+    margin: -3px 0;
+}
+
+.media-card .media-ctrl-btn {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.7);
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.media-card .media-ctrl-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.media-card .media-play-btn {
+    background-color: #cb94ff;
+    border-radius: 50%;
+    min-width: 38px;
+    min-height: 38px;
+    border: none;
+    padding: 0;
+}
+
+.media-card .media-play-btn:hover {
+    background-color: #d8adff;
+}
+
+.media-card .media-play-btn label {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 17px;
+    color: #121318;
+}
+
+.media-card .play-icon-paused {
+    margin-left: 2px;
+}
+
+.media-card .play-icon-playing {
+    margin-left: 0;
+}

@@ -1,0 +1,44 @@
+.clock-card .cal-badge {
+    background-color: rgba(252, 126, 173, 0.12);
+    border: 1px solid rgba(252, 126, 173, 0.25);
+    border-radius: 14px;
+    min-width: 58px;
+    min-height: 60px;
+    padding: 4px;
+}
+
+.clock-card .cal-month {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fc7ead;
+}
+
+.clock-card .cal-day {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.clock-card .clock-display {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.clock-card .weekday-display {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.clock-card .clock-greeting {
+    font-size: 15px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.clock-card .clock-host {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.25);
+}

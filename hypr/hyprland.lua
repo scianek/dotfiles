@@ -104,5 +104,12 @@ hl.window_rule({
 	center = true,
 })
 
+hl.layer_rule({
+	name = "ags-desktop-widgets",
+	match = { namespace = "^ags-desktop-widget$" },
+	blur = true,
+	ignore_alpha = 0.25,
+})
+
 require("autostart")
 require("binds")

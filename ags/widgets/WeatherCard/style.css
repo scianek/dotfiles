@@ -1,0 +1,105 @@
+.bento-card.weather-card {
+    padding: 22px 24px;
+}
+
+.weather-card .weather-city-button {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+}
+
+.weather-card .weather-city-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.weather-card .weather-city-entry {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 2px 8px;
+    min-height: 0;
+}
+
+.weather-card .weather-current-temp {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.weather-card .weather-top-icon {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 20px;
+    color: #69ddf5;
+}
+
+.weather-card .weather-main-desc {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.weather-card .weather-high-low {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 2px;
+}
+
+.weather-card .weather-divider {
+    min-height: 1px;
+    background-color: rgba(255, 255, 255, 0.08);
+    margin: 4px 0;
+}
+
+.weather-card .weather-hourly-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.weather-card .weather-hourly-icon {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 22px;
+    color: #69ddf5;
+    margin: 4px 0;
+}
+
+.weather-card .weather-hourly-temp {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.weather-card .weather-daily-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.weather-card .weather-daily-icon {
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 18px;
+    color: #69ddf5;
+}
+
+.weather-card .weather-daily-min {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.weather-card .weather-daily-max {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
