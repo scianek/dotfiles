@@ -1,0 +1,10 @@
+[core]
+    editor = nvim
+    pager = less -FRX
+
+[pager]
+    diff = tshl -d | less -FRX
+    show = tshl | less -FRX
+
+[merge]
+    conflictstyle = zdiff3

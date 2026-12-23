@@ -33,4 +33,8 @@ prepend_rules = [
 prepend_fetchers = [
     { url = "local://*", run = "mime-ext.local", prio = "high", group = "mime" },
 ]
-prepend_previewers = [{ mime = "{audio,video,image}/*", run = "mediainfo" }]
+prepend_previewers = [
+    { mime = "{audio,video,image}/*", run = "mediainfo" },
+    { mime = "text/*", run = "tshl -t mrok" },
+
+]

@@ -4,19 +4,19 @@ gui:
   nerdFontsVersion: "3"
   border: "rounded"
   sidePanelWidth: 0.3
-  authorColors:
-    "*": "#69ddf5"
-  branchColors:
-    "master": "#fec2a4"
   theme:
     inactiveBorderColor:
       - "#4b5ea2"
     selectedLineBgColor:
       - "#233459"
+    authorColors:
+      "*": "#69ddf5"
+    branchColorPatterns:
+      "^master(/|$)": "#fec2a4"
 git:
   diffRenderers:
-    - command: delta --dark --paging=never
+    - command: tshl -ndct mrok
       colorArg: always
 refresher:
-  refreshInterval: 1
+  refreshInterval: 5
   fetchInterval: 60
