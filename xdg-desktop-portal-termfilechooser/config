@@ -1,0 +1,6 @@
+[filechooser]
+cmd=/home/$USER/.config/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+default_dir=$HOME
+env=TERMCMD=ghostty --class=yazi.picker -e
+open_mode=suggested
+save_mode=last

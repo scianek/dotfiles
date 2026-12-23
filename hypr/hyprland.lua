@@ -96,5 +96,13 @@ hl.layer_rule({
 	blur = true,
 })
 
+hl.window_rule({
+	name = "yazi-picker",
+	match = { class = "^yazi.picker$" },
+	float = true,
+	size = "1280 720",
+	center = true,
+})
+
 require("autostart")
 require("binds")
